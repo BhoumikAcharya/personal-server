@@ -1,0 +1,34 @@
+# Reference stack for the Ubuntu Home Server.
+# Copy to docker-compose.yml and adjust volume paths / timezone before use.
+
+services:
+  # ----------------------------------------------------------------------------
+  # Mosquitto MQTT Broker (Lightweight IoT Hub)
+  # ----------------------------------------------------------------------------
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto-hub
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  # ----------------------------------------------------------------------------
+  # Jellyfin Media Server (Direct Play Configured)
+  # ----------------------------------------------------------------------------
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin-media
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    volumes:
+      - ./jellyfin/config:/config
+      - ./jellyfin/cache:/cache
+      - /DATA/AppData/ExternalDrive/Media:/media:ro
+    environment:
+      - TZ=Asia/Kolkata

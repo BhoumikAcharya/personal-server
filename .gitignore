@@ -1,0 +1,19 @@
+# Security and Secrets
+*.log
+*.env
+*.env.*
+secrets.txt
+auth_tokens/
+*.pem
+*.key
+*.crt
+
+# OS Artifacts
+.DS_Store
+Thumbs.db
+
+# App State & Temporary Data
+data/
+media/
+backups/
+*.tmp
